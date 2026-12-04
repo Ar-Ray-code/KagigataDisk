@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
 # Flash a KagigataDisk example firmware over UF2 without sudo, from whatever
-# runs on the board now (example/001's drive, example/002's FIDO key, or the
-# bootloader):
+# runs on the board now (example/001's drive, example/002's FIDO key,
+# example/003's touch sensor, or the bootloader):
 #   boot0 -> wait for the bootloader drive -> mount it with udisks -> copy the
 #   .uf2 -> wait for the new firmware's USB device to return.
 # Over a running FIDO key (002): hold a finger on its card contacts for 3 s
 # (all LEDs lit); it erases every credential and the PIN first.
+# Over a running touch sensor (003) nothing needs to be touched.
 # Needs tools/install.sh to have been run once (not for a local desktop
 # session, where udisks and uaccess already allow it).
 #   ./tools/kagigata_flash.sh                  # 001 (USB drive), last build
 #   ./tools/kagigata_flash.sh 002 --build      # 002 (FIDO2 key), build first
+#   ./tools/kagigata_flash.sh 003 --build      # 003 (touch sensor), build first
 #   ./tools/kagigata_flash.sh 002 path/to.uf2  # flash this image as 002
 #   ./tools/kagigata_flash.sh 002 -DKGFIDO_AAGUID=...  # -D...: build with these
 #                                              # cmake variables first (kept)
@@ -35,7 +37,12 @@ case "$TARGET" in
     find_target() { find_hidraw "$KGFIDO_VID" "$KGFIDO_PID"; }
     WHAT="the FIDO key"
     ;;
-  *) echo "unknown example: $TARGET (001 or 002)" >&2; exit 1 ;;
+  003)
+    UF2="$KGTOUCH_BUILD/kagigatadisk_touch.uf2"
+    find_target() { find_hidraw "$KGTOUCH_VID" "$KGTOUCH_PID"; }
+    WHAT="the touch sensor"
+    ;;
+  *) echo "unknown example: $TARGET (001, 002 or 003)" >&2; exit 1 ;;
 esac
 TIMEOUT="${FLASH_TIMEOUT:-15}"
 
@@ -77,7 +84,8 @@ if [ -z "$dev" ]; then
   # With neither firmware attached the board is (most likely) on its way into
   # the bootloader already, e.g. right after `kgfido.py bootsel`: just wait.
   if find_disk "$KAGIGATA_VID" "$KAGIGATA_PID" >/dev/null ||
-     find_hidraw "$KGFIDO_VID" "$KGFIDO_PID" >/dev/null; then
+     find_hidraw "$KGFIDO_VID" "$KGFIDO_PID" >/dev/null ||
+     find_hidraw "$KGTOUCH_VID" "$KGTOUCH_PID" >/dev/null; then
     "$here/boot0.sh"
   fi
   wait_for "the UF2 bootloader drive" find_boot_drive >/dev/null

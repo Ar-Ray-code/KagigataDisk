@@ -2,6 +2,7 @@
 # Build a KagigataDisk example firmware with pico-sdk:
 #   001  example/001/kagigatadisk       (USB drive)  -> $KAGIGATA_BUILD/kagigatadisk.uf2
 #   002  example/002/kagigatadisk_fido  (FIDO2 key)  -> $KGFIDO_BUILD/kagigatadisk_fido.uf2
+#   003  example/003/kagigatadisk_touch (touch sensor) -> $KGTOUCH_BUILD/kagigatadisk_touch.uf2
 # Extra arguments go to cmake and stick in the build directory's cache until
 # changed or --clean:
 #   ./tools/kagigata_build.sh                     # 001: configure (if needed) + build
@@ -18,7 +19,8 @@ fi
 case "$TARGET" in
   001) SRC="$KAGIGATA_DIR" BUILD="$KAGIGATA_BUILD" NAME=kagigatadisk ;;
   002) SRC="$KGFIDO_DIR" BUILD="$KGFIDO_BUILD" NAME=kagigatadisk_fido ;;
-  *) echo "unknown example: $TARGET (001 or 002)" >&2; exit 1 ;;
+  003) SRC="$KGTOUCH_DIR" BUILD="$KGTOUCH_BUILD" NAME=kagigatadisk_touch ;;
+  *) echo "unknown example: $TARGET (001, 002 or 003)" >&2; exit 1 ;;
 esac
 BUILD_TYPE="${BUILD_TYPE:-RelWithDebInfo}"
 

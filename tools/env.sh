@@ -21,6 +21,13 @@ export KGFIDO_BUILD="${KGFIDO_BUILD:-$KGFIDO_DIR/build}"
 export KGFIDO_VID="${KGFIDO_VID:-cafe}"
 export KGFIDO_PID="${KGFIDO_PID:-4004}"
 
+# --- KagigataDisk touch sensor (example/003, pico-sdk) --------------------
+export KGTOUCH_DIR="${KGTOUCH_DIR:-$WS_ROOT/example/003/kagigatadisk_touch}"
+export KGTOUCH_BUILD="${KGTOUCH_BUILD:-$KGTOUCH_DIR/build}"
+# Must match the KGTOUCH_USB_VID / KGTOUCH_USB_PID the firmware was built with.
+export KGTOUCH_VID="${KGTOUCH_VID:-cafe}"
+export KGTOUCH_PID="${KGTOUCH_PID:-4005}"
+
 # --- M5Stack Core2 (ESP32 host side, PlatformIO) --------------------------
 export CORE2_DIR="${CORE2_DIR:-$WS_ROOT/example/001/host}"
 export CORE2_ENV="${CORE2_ENV:-core2}"
