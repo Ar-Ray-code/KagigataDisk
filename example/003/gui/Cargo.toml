@@ -1,0 +1,10 @@
+[package]
+name = "kagigata-touch-gui"
+version = "0.1.0"
+edition = "2021"
+description = "Live view and tuning GUI for KagigataDisk example/003 (4-channel capacitive touch sensor)"
+license = "Apache-2.0"
+
+[dependencies]
+eframe = "0.32"
+egui_plot = "0.33"

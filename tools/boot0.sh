@@ -7,6 +7,8 @@
 #   example/002 (FIDO2 key): the KG_BOOTSEL vendor command (tools/kgfido.py).
 #     The key erases its credentials first, after a finger is held on its
 #     card contacts for 3 s (all LEDs lit).
+#   example/003 (touch sensor): the KT_BOOTSEL command, sent straight to its
+#     hidraw node; no touch needed (the GUI's "Flash other firmware" does the same).
 #   ./tools/boot0.sh
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
@@ -25,7 +27,11 @@ if dev="$(find_disk "$VID" "$PID")"; then
   echo "deleted command/update-firmware on $dev ($mnt)"
 elif hid="$(find_hidraw "$KGFIDO_VID" "$KGFIDO_PID")"; then
   python3 "$WS_ROOT/tools/kgfido.py" --device "$hid" bootsel
+elif hid="$(find_hidraw "$KGTOUCH_VID" "$KGTOUCH_PID")"; then
+  # One 64-byte output report: command 0x7F (KT_CMD_BOOTSEL), zero padded.
+  printf '\x7f' | dd of="$hid" bs=64 count=1 conv=sync status=none
+  echo "sent KT_CMD_BOOTSEL to $hid"
 else
-  echo "no $VID:$PID drive and no $KGFIDO_VID:$KGFIDO_PID FIDO key found" >&2
+  echo "no $VID:$PID drive, no $KGFIDO_VID:$KGFIDO_PID FIDO key and no $KGTOUCH_VID:$KGTOUCH_PID touch sensor found" >&2
   exit 1
 fi
