@@ -21,6 +21,11 @@ export KGFIDO_BUILD="${KGFIDO_BUILD:-$KGFIDO_DIR/build}"
 export KGFIDO_VID="${KGFIDO_VID:-cafe}"
 export KGFIDO_PID="${KGFIDO_PID:-4004}"
 
+# --- KagigataDisk FIDO2 key with PQC credentials (example/004, pico-sdk) --
+# Same USB IDs as 002 (KGFIDO_VID / KGFIDO_PID): both are found as "the FIDO key".
+export KGPQC_DIR="${KGPQC_DIR:-$WS_ROOT/example/004/kagigatadisk_pqc_bench}"
+export KGPQC_BUILD="${KGPQC_BUILD:-$KGPQC_DIR/build}"
+
 # --- KagigataDisk touch sensor (example/003, pico-sdk) --------------------
 export KGTOUCH_DIR="${KGTOUCH_DIR:-$WS_ROOT/example/003/kagigatadisk_touch}"
 export KGTOUCH_BUILD="${KGTOUCH_BUILD:-$KGTOUCH_DIR/build}"

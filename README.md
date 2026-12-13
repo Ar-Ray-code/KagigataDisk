@@ -63,6 +63,7 @@ udevとpolkitのルールを入れます（sudoを1回求めます）。以降�
 | [`example/001/`](example/001/README.md) | M5Stack Core2のファイルビューア。同じファイルを PCからUSBドライブとして読み書きできる。画面のボタンで `/log.txt` に追記。 |
 | [`example/002/`](example/002/README.md) | FIDO2（CTAP 2.0）USBセキュリティキー。USBのみで動作し、カード端子をタッチセンサーとして使う。 |
 | [`example/003/`](example/003/README.md) | 4chの静電容量タッチセンサー。カード端子4本を独立したセンサーにし、GUIで感度やタッチ時間を見ながら調整できる。 |
+| [`example/004/`](example/004/README.md) | `kagigatadisk_pqc_bench`：002のFIDO2キーに耐量子計算機暗号（ML-DSA、ML-DSA + ECDSAのハイブリッド）を追加。ES256もそのまま使え、PQC署名のベンチマークもキー上で実行できる。 |
 
 
 <br>

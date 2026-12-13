@@ -4,7 +4,7 @@
 #     flush, which the firmware takes as the request (it reboots 1 s later).
 #     The drive is found by USB VID:PID and mounted through udisks if nothing
 #     has mounted it yet.
-#   example/002 (FIDO2 key): the KG_BOOTSEL vendor command (tools/kgfido.py).
+#   example/002, 004 (FIDO2 key): the KG_BOOTSEL vendor command (tools/kgfido.py).
 #     The key erases its credentials first, after a finger is held on its
 #     card contacts for 3 s (all LEDs lit).
 #   example/003 (touch sensor): the KT_BOOTSEL command, sent straight to its

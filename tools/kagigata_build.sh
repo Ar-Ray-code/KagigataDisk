@@ -3,6 +3,7 @@
 #   001  example/001/kagigatadisk       (USB drive)  -> $KAGIGATA_BUILD/kagigatadisk.uf2
 #   002  example/002/kagigatadisk_fido  (FIDO2 key)  -> $KGFIDO_BUILD/kagigatadisk_fido.uf2
 #   003  example/003/kagigatadisk_touch (touch sensor) -> $KGTOUCH_BUILD/kagigatadisk_touch.uf2
+#   004  example/004/kagigatadisk_pqc_bench (FIDO2 key, PQC + benchmark) -> $KGPQC_BUILD/kagigatadisk_pqc_bench.uf2
 # Extra arguments go to cmake and stick in the build directory's cache until
 # changed or --clean:
 #   ./tools/kagigata_build.sh                     # 001: configure (if needed) + build
@@ -20,7 +21,8 @@ case "$TARGET" in
   001) SRC="$KAGIGATA_DIR" BUILD="$KAGIGATA_BUILD" NAME=kagigatadisk ;;
   002) SRC="$KGFIDO_DIR" BUILD="$KGFIDO_BUILD" NAME=kagigatadisk_fido ;;
   003) SRC="$KGTOUCH_DIR" BUILD="$KGTOUCH_BUILD" NAME=kagigatadisk_touch ;;
-  *) echo "unknown example: $TARGET (001, 002 or 003)" >&2; exit 1 ;;
+  004) SRC="$KGPQC_DIR" BUILD="$KGPQC_BUILD" NAME=kagigatadisk_pqc_bench ;;
+  *) echo "unknown example: $TARGET (001, 002, 003 or 004)" >&2; exit 1 ;;
 esac
 BUILD_TYPE="${BUILD_TYPE:-RelWithDebInfo}"
 
